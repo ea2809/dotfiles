@@ -18,6 +18,7 @@ This is the quick guide for your setup in `vim/vimrc` + Lua modules.
 - `vim/plug.vim`: plugin list
 - `vim/lua/keymaps.lua`: global keymaps
 - `vim/lua/autocmds.lua`: global autocmds
+- `vim/lua/markdown-setup.lua`: Markdown rendering and link navigation
 - `vim/lua/lsp-setup.lua`: LSP + completion + diagnostics
 - `vim/lua/mason-tools-setup.lua`: auto-install/maintain Mason tools
 - `vim/lua/dap-setup.lua`: DAP setup + debug keymaps
@@ -37,6 +38,10 @@ Useful maintenance:
 - `:PlugUpdate`
 - `:PlugClean`
 - `:Mason`
+
+Copilot's `release` branch is managed by vim-plug in its native package directory
+(`stdpath('config')/pack/github/start/copilot.vim`), reusing the existing checkout.
+Use `:PlugUpdate copilot.vim` to update it and restart Neovim afterward.
 
 ## Project Local Config (`.nvim.lua`)
 
@@ -144,6 +149,43 @@ Managed by Mason + setup:
 
 - `rust-analyzer` with clippy-on-save and proc macro support
 - `codelldb` launch/test debug templates configured
+
+### Markdown
+
+- `render-markdown.nvim` renders headings, tables, checkboxes, and links in the
+  editing buffer. The cursor line and insert mode expose the Markdown source.
+- `mkdnflow.nvim` follows file links, heading anchors, reference links, and web
+  URLs. Relative file paths resolve from the current document's directory;
+  web URLs open in the default browser.
+- Uses bundled/runtime Treesitter parsers (`markdown`, `markdown_inline`) when
+  available; missing parsers are installed automatically. Parser compilation
+  requires the `tree-sitter` CLI and a C compiler. On a new machine, allow the
+  initial parser install to finish, then reopen the Markdown buffer.
+
+The macOS Brewfile includes `tree-sitter-cli` for parser compilation. If a
+language reports a Treesitter query/parser mismatch, run `:TSInstall <language>`
+to install its matching parser (for example, `:TSInstall lua`), then restart
+Neovim. Lua and Markdown parser/query compatibility is checked automatically
+at startup; incompatible parsers are installed through nvim-treesitter.
+Optional LaTeX rendering additionally needs a `latex` parser and either
+`utftex` or `latex2text`; ordinary Markdown editing does not require these.
+
+Normal-mode shortcuts (Markdown buffers only):
+
+| Key | Action |
+| --- | --- |
+| `<Enter>` or `gx` | Follow the link under the cursor |
+| `]l` / `[l` | Next / previous link |
+| `]h` / `[h` | Next / previous heading |
+| `<Backspace>` / `<Shift-Backspace>` | Back / forward through Neovim's jump history |
+| `<Space>mr` | Toggle rendered / raw view for this buffer |
+
+Edit normally with `i`, `a`, etc. Navigation does not turn ordinary text into a
+new link. Mkdnflow's list/table editing and default mappings are disabled to
+preserve existing completion and editing shortcuts.
+
+Customize rendering and navigation in `vim/lua/markdown-setup.lua`, and the
+buffer-local rendering toggle in `vim/ftplugin/markdown.lua`.
 
 ### Clojure
 

@@ -18,6 +18,8 @@ Plug 'tpope/vim-eunuch' " Adds thingks like Rename, Move
 Plug 'vifm/vifm.vim' " Vifm file manager
 Plug 'SirVer/ultisnips' " Snippets
 Plug 'honza/vim-snippets' " Users snippets repository
+" Manage Copilot's native package checkout without installing a second copy.
+Plug 'github/copilot.vim', { 'branch': 'release', 'dir': stdpath('config') . '/pack/github/start/copilot.vim' }
 Plug 'folke/which-key.nvim'
 Plug 'unblevable/quick-scope' "Show movements to be faster
 Plug 'tpope/vim-sleuth' " Detect tabstop and shiftwidth automatically
@@ -71,6 +73,10 @@ Plug 'mfussenegger/nvim-jdtls' " Java LSP/DAP integration
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}  " Better Sintax
 Plug 'nvim-treesitter/nvim-treesitter-context'
 Plug 'echasnovski/mini.nvim'  " Swissknife
+
+" Markdown: in-buffer rendering and link navigation
+Plug 'MeanderingProgrammer/render-markdown.nvim'
+Plug 'jakewvincent/mkdnflow.nvim'
 
 " Latex and others
 Plug 'lervag/vimtex'
