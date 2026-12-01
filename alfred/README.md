@@ -4,8 +4,9 @@
 
 Copy Markdown, run `mdli` in Alfred, and paste the resulting Unicode-formatted
 text into LinkedIn. The conversion runs locally and does not publish anything.
-The repository version uses `/usr/bin/swift` (Xcode Command Line Tools); the
-installed standalone export includes an Apple Silicon binary instead.
+The repository includes the same Apple Silicon binary as the installed 1.0.1
+export, plus its Swift source. On other Macs the launcher uses `/usr/bin/swift`
+and requires Xcode Command Line Tools.
 
 ## Portapapeles a Markdown
 
@@ -17,8 +18,8 @@ source application did not supply HTML. Browsers may normalize copied HTML
 before a web paste; parity is for the same HTML input.
 
 The workflow runs locally in macOS WebKit, without contacting the website. The dotfiles
-source uses `/usr/bin/swift` (Xcode Command Line Tools). The standalone export
-can bundle a compiled `clipboard-markdown-bin` to avoid that requirement.
+includes the same Apple Silicon binary as the installed 2.0.0 export. On other
+Macs the launcher uses `/usr/bin/swift` and requires Xcode Command Line Tools.
 The workflow installer below detects Alfred 6 first, then Alfred 5, and does
 not replace an existing import with the same bundle ID.
 

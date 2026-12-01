@@ -14,6 +14,32 @@ BUNDLE_ID = 'local.enrique.clipboard-markdown'
 
 @unittest.skipUnless(platform.system() == 'Darwin', 'macOS only')
 class AlfredWorkflowsTests(unittest.TestCase):
+    def test_alfred_launch_commands_with_linked_workflows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            prefs = Path(tmp) / 'Alfred.alfredpreferences'
+            folder = prefs / 'workflows'
+            folder.mkdir(parents=True)
+            for name, executable in [('clipboard-markdown', 'ClipboardMarkdown'),
+                                     ('markdown-linkedin', 'linkedin-format')]:
+                source = ROOT / 'alfred' / name
+                uid = 'user.workflow.test-' + name
+                (folder / uid).symlink_to(source, target_is_directory=True)
+                data = plistlib.loads((source / 'info.plist').read_bytes())
+                script = next(obj['config']['script'] for obj in data['objects']
+                              if obj.get('type') == 'alfred.workflow.action.script')
+                shim = Path(tmp) / (name + '-launch')
+                shim.write_text('#!/bin/bash\n' + script + ' "$@"\n')
+                shim.chmod(0o755)
+                env = dict(os.environ, alfred_preferences=str(prefs), alfred_workflow_uid=uid)
+                if name == 'clipboard-markdown':
+                    result = subprocess.run([str(shim), '--html-stdin'], input=b'<h1>Hello</h1>',
+                                            capture_output=True, env=env, check=True, timeout=45)
+                    self.assertEqual(result.stdout, b'Hello\n=====')
+                else:
+                    result = subprocess.run([str(shim), '--stdin'], input=b'**Hello**',
+                                            capture_output=True, env=env, check=True, timeout=45)
+                    self.assertEqual(result.stdout.decode(), '𝗛𝗲𝗹𝗹𝗼')
+
     def test_installer_links_both_workflows_with_alfred_6(self):
         with tempfile.TemporaryDirectory() as tmp:
             area = Path(tmp)
