@@ -174,11 +174,12 @@ class BluetoothRestartTests(unittest.TestCase):
                          "user.workflow.com.dotfiles.restart-bluetooth")
         self.assertTrue(workflow_link.is_symlink())
         self.assertEqual(workflow_link.resolve(), ROOT / "alfred/restart-bluetooth")
-        self.assertEqual(first.stdout, "Linked Alfred Bluetooth workflow\n")
+        self.assertIn("Linked Alfred workflow: restart-bluetooth\n", first.stdout)
 
         second = subprocess.run(["bash", str(installer)], env=env, check=True,
                                 capture_output=True, text=True)
-        self.assertEqual(second.stdout, "Alfred Bluetooth workflow is already linked\n")
+        self.assertIn("Alfred workflow is already linked: restart-bluetooth\n", second.stdout)
+        self.assertEqual(workflow_link.resolve(), ROOT / "alfred/restart-bluetooth")
 
 
 if __name__ == "__main__":

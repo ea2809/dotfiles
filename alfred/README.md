@@ -1,5 +1,25 @@
 # Alfred workflows
 
+## Portapapeles a Markdown
+
+Copy formatted content, open Alfred, type `clipmd`, then paste the result with
+⌘V. The workflow runs the same HTML converter as
+[Clipboard2Markdown](https://euangoddard.github.io/clipboard2markdown/), without
+opening the website or using Pandoc. It leaves the clipboard unchanged if the
+source application did not supply HTML. Browsers may normalize copied HTML
+before a web paste; parity is for the same HTML input.
+
+The workflow runs locally in macOS WebKit, without contacting the website. The dotfiles
+source uses `/usr/bin/swift` (Xcode Command Line Tools). The standalone export
+can bundle a compiled `clipboard-markdown-bin` to avoid that requirement.
+The workflow installer below detects Alfred 6 first, then Alfred 5, and does
+not replace an existing import with the same bundle ID.
+
+The two MIT-licensed upstream scripts and their license in
+`clipboard-markdown/upstream/` are verbatim copies of Clipboard2Markdown
+revision `4dc4ff2632157c7a0b4acd743d5efddac3219ef1`. The Swift adapter loads only
+the converter, not the web paste UI.
+
 ## Restart Bluetooth
 
 Use this when a paired keyboard or another Bluetooth device is unavailable or
@@ -26,7 +46,7 @@ wrapper from a terminal:
 
 The script requires `blueutil`, declared in the repository `Brewfile`. Running
 `install.sh` installs it through `brew bundle` and links the workflow into
-Alfred 5. For a standalone installation of the dependency, run:
+Alfred 6 (or Alfred 5 if Alfred 6 is absent). For a standalone installation of the dependency, run:
 
 ```sh
 brew install blueutil

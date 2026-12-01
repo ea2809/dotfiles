@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+bundle_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+if [[ -x "$bundle_dir/clipboard-markdown-bin" ]]; then
+    exec "$bundle_dir/clipboard-markdown-bin" "$bundle_dir" "$@"
+fi
+exec /usr/bin/swift "$bundle_dir/ClipboardMarkdown.swift" "$bundle_dir" "$@"
