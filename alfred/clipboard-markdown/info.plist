@@ -4,6 +4,8 @@
 <dict>
 	<key>bundleid</key>
 	<string>local.enrique.clipboard-markdown</string>
+	<key>category</key>
+	<string>Productivity</string>
 	<key>connections</key>
 	<dict>
 		<key>494DB803-2248-46E8-94A0-7BE29A408798</key>
@@ -68,7 +70,7 @@
 				<key>concurrently</key>
 				<false/>
 				<key>script</key>
-				<string>exec "$alfred_workflow_bundlepath/ClipboardMarkdown"</string>
+				<string>exec "${alfred_preferences:?}/workflows/${alfred_workflow_uid:?}/ClipboardMarkdown"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 			</dict>

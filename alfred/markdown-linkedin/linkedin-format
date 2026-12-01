@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+directory="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+exec /usr/bin/swift "$directory/main.swift" "$@"

@@ -49,3 +49,4 @@ link_workflow() {
 
 link_workflow restart-bluetooth com.dotfiles.restart-bluetooth
 link_workflow clipboard-markdown local.enrique.clipboard-markdown
+link_workflow markdown-linkedin local.enrique.markdown.linkedin

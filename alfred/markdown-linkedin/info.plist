@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>local.enrique.markdown.linkedin</string>
+	<key>connections</key>
+	<dict>
+		<key>145AAF39-70A8-5F17-B242-135C4C53BB44</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>518B6F10-01C7-5D8E-B3B3-A69B0F8217FE</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>518B6F10-01C7-5D8E-B3B3-A69B0F8217FE</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>AD3EB7CA-C11D-510A-861A-A2CE37267D02</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>description</key>
+	<string>Convierte Markdown del portapapeles a texto con formato Unicode para LinkedIn, sin conexión.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Markdown a LinkedIn</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>mdli</string>
+				<key>subtext</key>
+				<string>Convertir el Markdown del portapapeles</string>
+				<key>text</key>
+				<string>Markdown a LinkedIn</string>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>145AAF39-70A8-5F17-B242-135C4C53BB44</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>script</key>
+				<string>exec "${alfred_preferences:?}/workflows/${alfred_workflow_uid:?}/linkedin-format"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>518B6F10-01C7-5D8E-B3B3-A69B0F8217FE</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>sticky</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Markdown a LinkedIn</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>AD3EB7CA-C11D-510A-861A-A2CE37267D02</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Copia Markdown, ejecuta `mdli` en Alfred y pega el resultado en LinkedIn. El resultado sustituye al Markdown en el portapapeles. Convierte encabezados, negrita, cursiva, tachado, listas, enlaces, citas, código y tablas sencillas. No publica nada. Esta versión requiere Swift y las herramientas de línea de comandos de Xcode.</string>
+	<key>uidata</key>
+	<dict>
+		<key>145AAF39-70A8-5F17-B242-135C4C53BB44</key>
+		<dict>
+			<key>xpos</key>
+			<real>80.0</real>
+			<key>ypos</key>
+			<real>100.0</real>
+		</dict>
+		<key>518B6F10-01C7-5D8E-B3B3-A69B0F8217FE</key>
+		<dict>
+			<key>xpos</key>
+			<real>350.0</real>
+			<key>ypos</key>
+			<real>100.0</real>
+		</dict>
+		<key>AD3EB7CA-C11D-510A-861A-A2CE37267D02</key>
+		<dict>
+			<key>xpos</key>
+			<real>620.0</real>
+			<key>ypos</key>
+			<real>100.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array/>
+	<key>version</key>
+	<string>1.0.1</string>
+</dict>
+</plist>

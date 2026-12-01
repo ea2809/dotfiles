@@ -1,5 +1,12 @@
 # Alfred workflows
 
+## Markdown a LinkedIn
+
+Copy Markdown, run `mdli` in Alfred, and paste the resulting Unicode-formatted
+text into LinkedIn. The conversion runs locally and does not publish anything.
+The repository version uses `/usr/bin/swift` (Xcode Command Line Tools); the
+installed standalone export includes an Apple Silicon binary instead.
+
 ## Portapapeles a Markdown
 
 Copy formatted content, open Alfred, type `clipmd`, then paste the result with

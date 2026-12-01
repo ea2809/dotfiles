@@ -27,7 +27,8 @@ class AlfredWorkflowsTests(unittest.TestCase):
                 subprocess.run(cmd, env=env, check=True, capture_output=True)
             folder = prefs / 'workflows'
             for bundle, source in [('com.dotfiles.restart-bluetooth', 'restart-bluetooth'),
-                                   (BUNDLE_ID, 'clipboard-markdown')]:
+                                   (BUNDLE_ID, 'clipboard-markdown'),
+                                   ('local.enrique.markdown.linkedin', 'markdown-linkedin')]:
                 link = folder / f'user.workflow.{bundle}'
                 self.assertTrue(link.is_symlink())
                 self.assertEqual(link.resolve(), ROOT / 'alfred' / source)
@@ -37,7 +38,7 @@ class AlfredWorkflowsTests(unittest.TestCase):
             imported.mkdir()
             (imported / 'info.plist').write_bytes(plistlib.dumps({'bundleid': BUNDLE_ID}))
             subprocess.run(cmd, env=env, check=True, capture_output=True)
-            self.assertEqual(len(list(folder.iterdir())), 2)
+            self.assertEqual(len(list(folder.iterdir())), 3)
             self.assertTrue(imported.is_dir())
 
     def test_updates_only_the_named_test_clipboard(self):
